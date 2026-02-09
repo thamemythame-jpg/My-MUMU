@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #fff3f8;
+    }
+
+    .card {
+      width: min(520px, 92vw);
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      padding: 18px;
+    }
+
+    .imgWrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .imgWrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1 {
+      text-align: center;
+      margin: 10px 0 14px;
+      font-size: clamp(20px, 4.5vw, 28px);
+    }
+
+    .stage {
+      position: relative;
+      height: 90px;
+      border-radius: 14px;
+      background: rgba(255, 105, 180, 0.12);
+      overflow: hidden;
+    }
+
+    .btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    #yesBtn {
+      left: 20px;
+      background: #ff3f8e;
+      color: white;
+    }
+
+    #noBtn {
+      left: 150px;
+      background: white;
+      border: 1px solid rgba(0,0,0,0.15);
+    }
+
+    .msg {
+      text-align: center;
+      margin-top: 12px;
+      font-weight: 700;
+      color: #ff3f8e;
+      min-height: 24px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="imgWrap">
+      <img src="photo.jpg" alt="Our photo">
+    </div>
+
+    <h1>Will you be my Valentine? 💘</h1>
+
+    <div class="stage" id="stage">
+      <button class="btn" id="yesBtn">Yes</button>
+      <button class="btn" id="noBtn">No</button>
+    </div>
+
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    const stage = document.getElementById("stage");
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const msg = document.getElementById("msg");
+
+    function moveNo() {
+      const padding = 10;
+      const maxX = stage.clientWidth - noBtn.offsetWidth - padding;
+      const maxY = stage.clientHeight - noBtn.offsetHeight - padding;
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+      noBtn.style.transform = "translate(0,0)";
+    }
+
+    noBtn.addEventListener("mouseenter", moveNo);
+    noBtn.addEventListener("touchstart", (e) => {
+      e.preventDefault();
+      moveNo();
+    }, { passive: false });
+
+    stage.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+      const dx = e.clientX - (rect.left + rect.width / 2);
+      const dy = e.clientY - (rect.top + rect.height / 2);
+      if (Math.hypot(dx, dy) < 90) moveNo();
+    });
+
+    yesBtn.addEventListener("click", () => {
+      msg.textContent = "Yayyy 💖 Happy Valentine’s Day!";
+    });
+
+    moveNo();
+  </script>
+</body>
+</html>
